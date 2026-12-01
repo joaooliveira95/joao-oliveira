@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CaseStudyGallery } from "@/components/case-study-gallery";
 import { JsonLd } from "@/components/json-ld";
 import { Arrow } from "@/components/ui/arrow";
 import { ButtonLink } from "@/components/ui/button";
@@ -43,7 +44,7 @@ function Shot({
 }: {
   image: ProjectImage;
   sizes: string;
-  variant: "hero" | "lead" | "photo" | "phone" | "atmosphere" | "next";
+  variant: "hero" | "next";
   priority?: boolean;
   alt?: string;
 }) {
@@ -68,7 +69,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   if (!project) notFound();
 
   const upcoming = nextProject(project);
-  const [lead, detail, mobile, closing] = project.gallery;
   const origin = getSiteUrl();
 
   return (
@@ -119,26 +119,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <p className="case-overview-copy">{project.overview}</p>
         </section>
 
-        <section className="case-showcase" aria-label="Project visuals">
-          {lead ? <Shot image={lead} variant="lead" sizes="(min-width: 75rem) 72rem, 100vw" /> : null}
-          {detail || mobile ? (
-            <div className={`case-split${mobile?.focus === "top" ? " has-phone" : ""}`}>
-              {detail ? (
-                <Shot image={detail} variant="photo" sizes="(min-width: 48rem) 36rem, 100vw" />
-              ) : null}
-              {mobile ? (
-                <Shot
-                  image={mobile}
-                  variant={mobile.focus === "top" ? "phone" : "photo"}
-                  sizes="(min-width: 48rem) 24rem, 80vw"
-                />
-              ) : null}
-            </div>
-          ) : null}
-          {closing ? (
-            <Shot image={closing} variant="atmosphere" sizes="(min-width: 75rem) 48rem, 100vw" />
-          ) : null}
-        </section>
+        <CaseStudyGallery images={project.gallery} />
 
         <section className="case-craft" aria-labelledby="project-craft">
           <h2 id="project-craft" className="section-label">

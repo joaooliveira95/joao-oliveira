@@ -38,26 +38,6 @@ export function Contact() {
                 sizes="(min-width: 64rem) 340px, (min-width: 48rem) 168px, 128px"
                 className="contact-approval-art"
               />
-              <figcaption className="contact-approval-caption">
-                <svg viewBox="0 0 32 18" aria-hidden="true" className="contact-approval-arrow">
-                  <path
-                    d="M28 4.2C19.5 5.2 12.5 8 8.2 13.4"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M13.4 9.6 7.8 13.6 13.2 16.4"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-                <span>Lena approves this message.</span>
-              </figcaption>
             </figure>
           </div>
           <div className="contact-panel">
