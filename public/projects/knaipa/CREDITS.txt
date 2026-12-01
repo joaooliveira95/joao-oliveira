@@ -1,0 +1,29 @@
+Placeholder photography for the KNAIPA concept. These are reference images for atmosphere, not photographs of the restaurant and not screenshots of a published website.
+
+harbor-leca.webp
+Source: File:Boats (5107403376).jpg
+Photographer: José Moutinho, Leça da Palmeira, Portugal
+License: CC BY 2.0
+https://commons.wikimedia.org/wiki/File:Boats_(5107403376).jpg
+
+harbor-day.webp
+Source: File:Além a Foz (5626792477).jpg
+Photographer: José Moutinho, Leça da Palmeira, Portugal
+License: CC BY 2.0
+https://commons.wikimedia.org/wiki/File:Al%C3%A9m_a_Foz_(5626792477).jpg
+
+sardines-detail.webp
+Source: File:Sardinhas (2).jpg
+Photographer: Joseolgon
+License: CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Sardinhas_(2).jpg
+This file is a tighter crop of the original photograph.
+
+fishing-boat.webp
+Source: File:Little Boat (4306464292).jpg
+Photographer: José Moutinho, Leça da Palmeira, Portugal
+License: CC BY 2.0
+https://commons.wikimedia.org/wiki/File:Little_Boat_(4306464292).jpg
+fishing-boat.webp is a tighter crop of the same photograph.
+
+Optimized locally to WebP. The original files were not modified.
