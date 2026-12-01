@@ -1,0 +1,497 @@
+.heist-page {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding:
+    max(0.85rem, env(safe-area-inset-top))
+    max(1rem, env(safe-area-inset-right))
+    max(0.9rem, env(safe-area-inset-bottom))
+    max(1rem, env(safe-area-inset-left));
+  overflow-x: clip;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+@supports (justify-content: safe center) {
+  .heist-page {
+    justify-content: safe center;
+  }
+}
+
+.heist-page[data-state="playing"],
+.heist-page[data-state="paused"] {
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+}
+
+.heist-shell {
+  display: flex;
+  flex-direction: column;
+  width: min(42rem, 100%);
+  min-width: 0;
+}
+
+.heist-page[data-state="playing"] .heist-shell,
+.heist-page[data-state="paused"] .heist-shell {
+  height: min(44rem, 100%);
+  max-height: 100%;
+}
+
+.heist-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  align-self: flex-start;
+  width: fit-content;
+  margin: 0 0 0.95rem;
+  color: var(--color-muted);
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+
+.heist-back:hover {
+  color: var(--color-ink);
+}
+
+.heist-page[data-state="playing"] .heist-back,
+.heist-page[data-state="paused"] .heist-back {
+  margin-bottom: 0.45rem;
+}
+
+.heist-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "title"
+    "tagline"
+    "art"
+    "lede"
+    "action"
+    "meta";
+  align-items: end;
+  gap: 0.15rem 1.75rem;
+}
+
+.heist-title,
+.heist-resultTitle {
+  margin: 0;
+  max-width: 100%;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.048em;
+  line-height: 0.92;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.heist-title {
+  grid-area: title;
+  font-size: clamp(1.8rem, 6.4vw, 3.15rem);
+}
+
+.heist-tagline {
+  grid-area: tagline;
+  margin: 0.55rem 0 0;
+  font-family: var(--font-instrument), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.18rem, 2vw, 1.55rem);
+  line-height: 1.2;
+}
+
+.heist-portrait {
+  grid-area: art;
+  width: min(13.25rem, 62%);
+  margin: 0.45rem 0 0;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.4);
+}
+
+.heist-portraitImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: -0.4rem;
+}
+
+.heist-lede {
+  grid-area: lede;
+  max-width: 38ch;
+  margin: 0.85rem 0 0;
+  color: var(--color-muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.heist-playButton {
+  grid-area: action;
+  justify-self: start;
+  margin-top: 1rem;
+}
+
+.heist-meta {
+  grid-area: meta;
+  margin-top: 0.75rem;
+}
+
+.heist-best,
+.heist-hintFine,
+.heist-hintCoarse,
+.heist-hintHybrid {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.heist-hintFine,
+.heist-hintCoarse,
+.heist-hintHybrid {
+  display: none;
+}
+
+.heist-best {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (pointer: fine) {
+  .heist-hintFine {
+    display: block;
+  }
+}
+
+@media (pointer: coarse) {
+  .heist-hintCoarse {
+    display: block;
+  }
+}
+
+@media (pointer: fine) and (any-pointer: coarse) {
+  .heist-hintFine {
+    display: none;
+  }
+
+  .heist-hintHybrid {
+    display: block;
+  }
+}
+
+@media (min-width: 48rem) {
+  .heist-intro {
+    grid-template-columns: minmax(0, 1fr) minmax(10.5rem, 14.5rem);
+    grid-template-areas:
+      "title art"
+      "tagline art"
+      "lede art"
+      "action art"
+      "meta art";
+    column-gap: 1.75rem;
+  }
+
+  .heist-portrait {
+    width: 100%;
+    margin-top: 0;
+    align-self: end;
+  }
+}
+
+.heist-play {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.heist-hud {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.heist-score,
+.heist-time,
+.heist-bestHud {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.heist-score {
+  justify-self: start;
+  font-weight: 600;
+}
+
+.heist-time {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.heist-bestHud {
+  justify-self: end;
+  color: var(--color-muted);
+  font-size: 0.92rem;
+  text-align: right;
+}
+
+.heist-label {
+  margin-right: 0.4rem;
+  color: var(--color-muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.heist-mult {
+  margin-left: 0.4rem;
+  color: var(--color-accent);
+  font-family: var(--font-instrument), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08rem;
+}
+
+.heist-track {
+  height: 2px;
+  margin-top: 0.55rem;
+  overflow: hidden;
+  background: rgba(23, 23, 23, 0.1);
+}
+
+.heist-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--color-accent);
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.heist-hudActions {
+  display: flex;
+  align-items: center;
+  margin-top: 0.35rem;
+}
+
+.heist-textButton,
+.heist-soundButton {
+  margin: 0;
+  padding: 0.3rem 0;
+  border: 0;
+  background: none;
+  color: var(--color-muted);
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.heist-soundButton {
+  margin-left: auto;
+}
+
+.heist-textButton:hover,
+.heist-soundButton:hover {
+  color: var(--color-ink);
+}
+
+.heist-textButton[hidden] {
+  display: none;
+}
+
+.heist-stageSlot {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  margin-top: 0.55rem;
+}
+
+.heist-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  background-color: #f3f0e8;
+  background-image:
+    radial-gradient(rgba(23, 23, 23, 0.045) 0.6px, transparent 0.7px),
+    radial-gradient(rgba(152, 85, 36, 0.05) 0.55px, transparent 0.7px);
+  background-position: 0 0, 3px 4px;
+  background-size: 7px 7px, 11px 11px;
+  border-top: 1px solid rgba(23, 23, 23, 0.16);
+  border-bottom: 1px solid rgba(23, 23, 23, 0.16);
+}
+
+.heist-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.heist-phrase {
+  position: absolute;
+  top: 11%;
+  left: 50%;
+  z-index: 1;
+  width: max-content;
+  max-width: 90%;
+  margin: 0;
+  transform: translateX(-50%);
+  font-family: var(--font-instrument), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.15rem, 2.6vw, 1.5rem);
+  line-height: 1.15;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.heist-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(245, 243, 238, 0.82);
+}
+
+.heist-paused {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.45rem);
+  font-weight: 800;
+  letter-spacing: -0.046em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.heist-results {
+  display: grid;
+  align-items: end;
+  gap: 0.75rem 1.5rem;
+}
+
+.heist-resultTitle {
+  font-size: clamp(2rem, 6vw, 3.25rem);
+}
+
+.heist-finalScore {
+  margin: 0.7rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 7vw, 3.7rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+
+.heist-stat {
+  margin: 0.35rem 0 0;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.heist-record {
+  margin: 0.55rem 0 0;
+  color: var(--color-accent-deep);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.heist-message {
+  margin: 0.75rem 0 0;
+  max-width: 28ch;
+  font-family: var(--font-instrument), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  line-height: 1.25;
+}
+
+.heist-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.15rem;
+}
+
+.heist-resultArt {
+  width: min(14rem, 58vw);
+  height: auto;
+  justify-self: start;
+}
+
+@media (min-width: 48rem) {
+  .heist-results {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .heist-resultArt {
+    grid-column: 2;
+    grid-row: 1;
+    width: 15.5rem;
+    align-self: end;
+  }
+}
+
+@media (max-height: 760px) {
+  .heist-portrait {
+    width: min(9.25rem, 42vw);
+    margin-top: 0.25rem;
+  }
+
+  .heist-tagline {
+    margin-top: 0.35rem;
+  }
+
+  .heist-lede {
+    margin-top: 0.55rem;
+  }
+
+  .heist-resultArt {
+    width: min(8.75rem, 34vw);
+  }
+
+  .heist-message {
+    margin-top: 0.45rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .heist-intro,
+  .heist-results {
+    animation: heist-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes heist-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

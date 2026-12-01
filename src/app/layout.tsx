@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, Inter, Manrope } from "next/font/google";
-import { JsonLd } from "@/components/json-ld";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
-import { getSiteUrl, identityJsonLd, site } from "@/lib/site";
+import { getSiteUrl, site } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -60,15 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       className={`${inter.variable} ${manrope.variable} ${instrument.variable}`}
     >
-      <body>
-        <JsonLd data={identityJsonLd()} />
-        <a className="skip-link" href="#main">
-          Skip to content
-        </a>
-        <SiteHeader />
-        <main id="main">{children}</main>
-        <SiteFooter />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
