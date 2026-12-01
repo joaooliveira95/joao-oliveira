@@ -149,7 +149,7 @@ export function SiteHeader() {
           <ul>
             {navigation.map((item) => (
               <li key={item.id}>
-                <Link href={item.href} data-section={item.id}>
+                <Link href={item.href} data-section={item.id} prefetch={item.id === "play" ? false : undefined}>
                   {item.label}
                 </Link>
               </li>
@@ -200,7 +200,12 @@ export function SiteHeader() {
                 <ul>
                   {navigation.map((item) => (
                     <li key={item.id}>
-                      <Link href={item.href} data-section={item.id} onClick={close}>
+                      <Link
+                        href={item.href}
+                        data-section={item.id}
+                        prefetch={item.id === "play" ? false : undefined}
+                        onClick={close}
+                      >
                         {item.label}
                       </Link>
                     </li>

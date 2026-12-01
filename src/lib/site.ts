@@ -36,6 +36,7 @@ export const navigation = [
   { href: "/#services", id: "services", label: "Services" },
   { href: "/#about", id: "about", label: "About" },
   { href: "/#experience", id: "experience", label: "Experience" },
+  { href: "/play", id: "play", label: "Play" },
 ] as const;
 
 /** Inbox already configured for inquiries. Never invent a public address. */
