@@ -9,6 +9,13 @@ export type ProjectImage = {
   focus?: "top" | "center";
 };
 
+export type ProjectProduct = {
+  name: string;
+  description: string;
+  href?: string;
+  image: ProjectImage;
+};
+
 export type PortfolioProject = {
   slug: string;
   number: string;
@@ -24,10 +31,16 @@ export type PortfolioProject = {
   about: string;
   metaTitle?: string;
   metaDescription?: string;
+  role?: string;
+  focus?: string;
+  contribution?: string;
+  pointsTitle?: string;
+  galleryNote?: string;
   cover: ProjectImage;
   phone?: ProjectImage;
   hero: ProjectImage;
   gallery: ProjectImage[];
+  products?: readonly ProjectProduct[];
   lede: string;
   overview: string;
   points: readonly { label: string; text: string }[];
@@ -194,11 +207,262 @@ export const projects: PortfolioProject[] = [
       },
     ],
   },
+  {
+    slug: "polkastarter",
+    number: "03",
+    title: "Polkastarter",
+    industry: "Web3 · Product Engineering",
+    summary:
+      "Building the frontend foundations of a Web3 platform, from its architecture and component library to the complete application experience.",
+    categories: ["Web3", "Product Engineering"],
+    liveUrl: "https://polkastarter.com/",
+    featured: true,
+    status: "completed",
+    location: "",
+    about:
+      "Frontend architecture, a component library, and application development for the Polkastarter Web3 platform.",
+    metaTitle: "Polkastarter — Frontend Architecture",
+    metaDescription:
+      "Lead frontend engineering for Polkastarter, from the application architecture and component library to the product experience of a Web3 platform.",
+    role: "Lead Frontend Engineer",
+    focus: "Frontend Architecture, Component Library & Application Development",
+    contribution:
+      "My work on Polkastarter went beyond implementing individual features. I established the frontend architecture, built its component library, and developed the core application experience, creating foundations that continue to underpin the platform as it evolves.",
+    pointsTitle: "Engineering",
+    galleryNote: "Current product interfaces shown. The platforms continue to evolve.",
+    cover: {
+      src: "/projects/polkastarter/marketplace.webp",
+      alt: "Polkastarter marketplace. A collectibles hero, featured lootboxes, and a Hot Right Now listing of games.",
+      width: 1440,
+      height: 900,
+      caption: "",
+      focus: "top",
+    },
+    hero: {
+      src: "/projects/polkastarter/marketplace.webp",
+      alt: "Polkastarter marketplace. A collectibles hero, featured lootboxes, and a Hot Right Now listing of games.",
+      width: 1440,
+      height: 900,
+      caption: "",
+      focus: "top",
+    },
+    gallery: [
+      {
+        src: "/projects/polkastarter/projects.webp",
+        alt: "Polkastarter projects listing, with upcoming project cards for OptionRoom, Friendly Giant AI, and MultichainZ.",
+        width: 1440,
+        height: 900,
+        caption: "",
+        focus: "top",
+      },
+      {
+        src: "/projects/polkastarter/project-detail.webp",
+        alt: "OptionRoom project page on Polkastarter, with the project summary, fundraise goal, token price, and token sale panel.",
+        width: 1440,
+        height: 900,
+        caption: "",
+        focus: "top",
+      },
+      {
+        src: "/projects/polkastarter/lootboxes.webp",
+        alt: "Polkastarter lootboxes page, showing featured packs with names and prices.",
+        width: 1440,
+        height: 900,
+        caption: "",
+        focus: "top",
+      },
+      {
+        src: "/projects/polkastarter/staking.webp",
+        alt: "Polkastarter staking page, with a stake amount, Connect Wallet, and POLS Power tiers.",
+        width: 1440,
+        height: 900,
+        caption: "",
+        focus: "top",
+      },
+    ],
+    lede: "Building the frontend foundations of a Web3 platform, from its architecture and component library to the complete application experience.",
+    overview:
+      "Polkastarter is a public Web3 platform for discovering projects, a collectibles marketplace, and staking. The application covers project listings, project pages, marketplace interfaces, and staking.",
+    points: [
+      {
+        label: "Frontend Architecture",
+        text: "Established the foundational architecture of the application, providing a structured and maintainable base for ongoing product development.",
+      },
+      {
+        label: "Component Library",
+        text: "Built a reusable component library that supported consistency, scalability and efficient development across the platform.",
+      },
+      {
+        label: "End-to-End Frontend Development",
+        text: "Worked across the entire frontend application, implementing product interfaces and Web3 experiences.",
+      },
+    ],
+  },
+  {
+    slug: "superseed",
+    number: "04",
+    title: "Superseed",
+    industry: "DeFi · Product Ecosystem",
+    summary:
+      "Developing frontend experiences across an interconnected DeFi ecosystem, spanning financial products, markets, strategies and technical documentation.",
+    categories: ["DeFi", "Product Ecosystem"],
+    liveUrl: "https://superseed.xyz/",
+    featured: true,
+    status: "completed",
+    location: "",
+    about:
+      "Frontend development across the Superseed product ecosystem, including strategies, markets, and documentation.",
+    metaTitle: "Superseed — DeFi Product Ecosystem",
+    metaDescription:
+      "Frontend engineering across the Superseed DeFi ecosystem, spanning strategies, markets, suprUSD, and product interfaces.",
+    role: "Frontend Engineer",
+    focus: "Multi-product Frontend Development",
+    contribution:
+      "My work on Superseed extended across its entire product ecosystem. I developed frontend experiences across multiple interconnected applications, helping translate complex decentralized finance functionality into intuitive and cohesive user interfaces.",
+    pointsTitle: "Engineering",
+    galleryNote: "Current product interfaces shown. The platforms continue to evolve.",
+    cover: {
+      src: "/projects/superseed/strategies.webp",
+      alt: "Super Strategies application, with a table of strategies, assets, APY, TVL, ratings, and protocols.",
+      width: 1440,
+      height: 900,
+      caption: "",
+      focus: "top",
+    },
+    hero: {
+      src: "/projects/superseed/strategies.webp",
+      alt: "Super Strategies application, with a table of strategies, assets, APY, TVL, ratings, and protocols.",
+      width: 1440,
+      height: 900,
+      caption: "",
+      focus: "top",
+    },
+    gallery: [
+      {
+        src: "/projects/superseed/home.webp",
+        alt: "Superseed homepage. The headline reads Earn More From Your Stablecoins.",
+        width: 1440,
+        height: 900,
+        caption: "",
+        focus: "top",
+      },
+      {
+        src: "/projects/superseed/super-market.webp",
+        alt: "Super Market page. The headline reads A stables-focused money market for extended yield.",
+        width: 1440,
+        height: 900,
+        caption: "",
+        focus: "top",
+      },
+      {
+        src: "/projects/superseed/suprusd.webp",
+        alt: "suprUSD page, introducing a yield-bearing stablecoin marked coming soon.",
+        width: 1440,
+        height: 900,
+        caption: "",
+        focus: "top",
+      },
+      {
+        src: "/projects/superseed/docs.webp",
+        alt: "Superseed documentation site, open on the About Us page.",
+        width: 1440,
+        height: 900,
+        caption: "",
+        focus: "top",
+      },
+    ],
+    products: [
+      {
+        name: "Superseed",
+        description: "The main platform for earning, leveraging, and staying liquid across DeFi.",
+        href: "https://superseed.xyz/",
+        image: {
+          src: "/projects/superseed/home.webp",
+          alt: "Superseed homepage. The headline reads Earn More From Your Stablecoins.",
+          width: 1440,
+          height: 900,
+          caption: "",
+          focus: "top",
+        },
+      },
+      {
+        name: "Super Strategies",
+        description: "The strategies application for exploring vaults, yield, ratings, and protocols.",
+        href: "https://app.superseed.xyz/",
+        image: {
+          src: "/projects/superseed/strategies.webp",
+          alt: "Super Strategies application, with a table of strategies, assets, APY, TVL, ratings, and protocols.",
+          width: 1440,
+          height: 900,
+          caption: "",
+          focus: "top",
+        },
+      },
+      {
+        name: "Super Market",
+        description:
+          "A stables-focused money market for extended yield. The public page introduces supply, borrowing, and composable positions.",
+        href: "https://superseed.xyz/super-market",
+        image: {
+          src: "/projects/superseed/super-market.webp",
+          alt: "Super Market page. The headline reads A stables-focused money market for extended yield.",
+          width: 1440,
+          height: 900,
+          caption: "",
+          focus: "top",
+        },
+      },
+      {
+        name: "suprUSD",
+        description:
+          "A yield-bearing stablecoin, redeemable 1:1. The public page currently marks it as coming soon.",
+        href: "https://superseed.xyz/suprusd",
+        image: {
+          src: "/projects/superseed/suprusd.webp",
+          alt: "suprUSD page, introducing a yield-bearing stablecoin marked coming soon.",
+          width: 1440,
+          height: 900,
+          caption: "",
+          focus: "top",
+        },
+      },
+      {
+        name: "Docs",
+        description: "Technical documentation for the protocol, the token, and the chain.",
+        href: "https://docs.superseed.xyz/",
+        image: {
+          src: "/projects/superseed/docs.webp",
+          alt: "Superseed documentation site, open on the About Us page.",
+          width: 1440,
+          height: 900,
+          caption: "",
+          focus: "top",
+        },
+      },
+    ],
+    lede: "Developing frontend experiences across an interconnected DeFi ecosystem, spanning financial products, markets, strategies and technical documentation.",
+    overview:
+      "Superseed is a DeFi product ecosystem. The public surfaces span the main platform, Super Strategies, Super Market, suprUSD, and documentation.",
+    points: [
+      {
+        label: "Multi-product Development",
+        text: "Developed frontend experiences across multiple applications within the Superseed ecosystem.",
+      },
+      {
+        label: "Complex Financial Interfaces",
+        text: "Worked on interfaces that present decentralized finance functionality through accessible and intuitive user experiences.",
+      },
+      {
+        label: "Cross-product Consistency",
+        text: "Worked across the ecosystem, contributing to a cohesive experience between its different products.",
+      },
+    ],
+  },
 ];
 
 export type ProjectSlug = (typeof projects)[number]["slug"];
 
-const content: Record<ProjectSlug, () => Promise<{ default: ComponentType }>> = {
+const content: Partial<Record<ProjectSlug, () => Promise<{ default: ComponentType }>>> = {
   "titan-leca": () => import("./titan-leca.mdx"),
   knaipa: () => import("./knaipa.mdx"),
 };
@@ -212,5 +476,7 @@ export function getFeaturedProjects() {
 }
 
 export function loadProjectContent(slug: ProjectSlug) {
-  return content[slug]();
+  const load = content[slug];
+  if (!load) throw new Error(`No written case study for ${slug}`);
+  return load();
 }

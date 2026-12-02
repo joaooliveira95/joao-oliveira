@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CaseStudyGallery } from "@/components/case-study-gallery";
+import { CaseStudyGallery, ProductEcosystem } from "@/components/case-study-gallery";
 import { JsonLd } from "@/components/json-ld";
 import { Arrow } from "@/components/ui/arrow";
 import { ButtonLink } from "@/components/ui/button";
@@ -97,9 +97,18 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <h1 className="case-title">{project.title}</h1>
             <p className="case-dek">{project.lede}</p>
             <p className="case-meta">
-              {project.categories.join(" · ")}
-              {project.year ? ` / ${project.year}` : ""}
-              {!project.year && project.status === "concept" ? " / Concept" : ""}
+              {project.role ? (
+                <>
+                  {project.role}
+                  {project.focus ? ` / ${project.focus}` : ""}
+                </>
+              ) : (
+                <>
+                  {project.categories.join(" · ")}
+                  {project.year ? ` / ${project.year}` : ""}
+                  {!project.year && project.status === "concept" ? " / Concept" : ""}
+                </>
+              )}
             </p>
             {project.liveUrl ? (
               <div className="case-actions">
@@ -119,11 +128,20 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <p className="case-overview-copy">{project.overview}</p>
         </section>
 
-        <CaseStudyGallery images={project.gallery} />
+        {project.contribution ? null : <CaseStudyGallery images={project.gallery} />}
+
+        {project.contribution ? (
+          <section className="case-overview" aria-labelledby="project-contribution">
+            <h2 id="project-contribution" className="section-label">
+              My contribution
+            </h2>
+            <p className="case-overview-copy">{project.contribution}</p>
+          </section>
+        ) : null}
 
         <section className="case-craft" aria-labelledby="project-craft">
           <h2 id="project-craft" className="section-label">
-            Design and development
+            {project.pointsTitle ?? "Design and development"}
           </h2>
           <ul className="case-points">
             {project.points.map((point) => (
@@ -134,6 +152,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             ))}
           </ul>
         </section>
+
+        {project.contribution ? (
+          <CaseStudyGallery images={project.gallery} note={project.galleryNote} />
+        ) : null}
+
+        {project.products ? <ProductEcosystem products={project.products} /> : null}
 
         <section className="case-next" aria-labelledby="next-project">
           <Link href={`/work/${upcoming.slug}`} className="case-next-link">

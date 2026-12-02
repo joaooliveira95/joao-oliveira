@@ -42,7 +42,7 @@ export function FeaturedWork() {
                     alt={project.cover.alt}
                     fill
                     sizes="(min-width: 64rem) 46rem, 100vw"
-                    className="project-photo object-cover"
+                    className={`project-photo object-cover${project.cover.focus === "top" ? " object-top" : ""}`}
                   />
                   {project.phone ? (
                     <div className="phone">

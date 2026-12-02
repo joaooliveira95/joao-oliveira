@@ -1855,6 +1855,7 @@ img {
 .case-overview,
 .case-showcase,
 .case-craft,
+.case-ecosystem,
 .case-next {
   margin-top: clamp(4.5rem, 6vw, 6rem);
 }
@@ -1986,6 +1987,72 @@ img {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
     gap: 3rem;
+  }
+}
+
+.case-gallery-note {
+  max-width: 42rem;
+  margin: 0.9rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.ecosystem-grid {
+  display: grid;
+  gap: 2rem 1.25rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ecosystem-shot {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0.6rem;
+  background: #ece7df;
+  cursor: zoom-in;
+}
+
+.ecosystem-card h3 {
+  margin: 0.9rem 0 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.ecosystem-card p {
+  max-width: 46ch;
+  margin: 0.4rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.ecosystem-card a {
+  display: inline-flex;
+  margin-top: 0.75rem;
+  color: var(--color-accent-deep);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.ecosystem-card a:hover,
+.ecosystem-card a:focus-visible {
+  color: var(--color-ink);
+}
+
+@media (min-width: 48rem) {
+  .ecosystem-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

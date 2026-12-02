@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Work",
   description:
-    "Selected websites and digital experiences designed and developed by João Oliveira.",
+    "Selected websites, product interfaces, and digital experiences designed and developed by João Oliveira.",
   path: "/work",
 });
 
@@ -17,8 +17,8 @@ export default function WorkPage() {
         <p className="page-kicker">Work</p>
         <h1 className="page-title">Selected projects.</h1>
         <p className="lede">
-          A growing collection of websites and digital experiences. New work is added when it is
-          ready to be shown.
+          Websites, product interfaces, and digital experiences. New work is added when it is ready
+          to be shown.
         </p>
         <div className="work-list">
           {projects.map((project) => (

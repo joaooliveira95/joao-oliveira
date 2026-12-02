@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import type { ProjectImage } from "@/content/projects";
+import type { ProjectImage, ProjectProduct } from "@/content/projects";
 
 type TileShape = "landscape" | "portrait" | "square";
 
@@ -19,10 +19,10 @@ function tileSizes(shape: TileShape) {
   return "(min-width: 64rem) 32vw, 50vw";
 }
 
-export function CaseStudyGallery({ images }: { images: ProjectImage[] }) {
+export function CaseStudyGallery({ images, note }: { images: ProjectImage[]; note?: string }) {
   const slides = images.filter((image) => image.src);
   const [active, setActive] = useState<number | null>(null);
-  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const [trigger, setTrigger] = useState<HTMLButtonElement | null>(null);
   const changeIndex = useCallback((index: number) => {
     setActive(index);
   }, []);
@@ -43,7 +43,7 @@ export function CaseStudyGallery({ images }: { images: ProjectImage[] }) {
               aria-haspopup="dialog"
               aria-label={image.alt}
               onClick={(event) => {
-                triggerRef.current = event.currentTarget;
+                setTrigger(event.currentTarget);
                 setActive(index);
               }}
             >
@@ -58,13 +58,72 @@ export function CaseStudyGallery({ images }: { images: ProjectImage[] }) {
           );
         })}
       </div>
+      {note ? <p className="case-gallery-note">{note}</p> : null}
       {active !== null && slides[active] ? (
         <Lightbox
           slides={slides}
           index={active}
           onClose={close}
           onIndex={changeIndex}
-          returnFocus={triggerRef.current}
+          returnFocus={trigger}
+        />
+      ) : null}
+    </section>
+  );
+}
+
+export function ProductEcosystem({ products }: { products: readonly ProjectProduct[] }) {
+  const slides = products.map((product) => product.image);
+  const [active, setActive] = useState<number | null>(null);
+  const [trigger, setTrigger] = useState<HTMLButtonElement | null>(null);
+  const changeIndex = useCallback((index: number) => {
+    setActive(index);
+  }, []);
+  const close = useCallback(() => setActive(null), []);
+
+  return (
+    <section className="case-ecosystem" aria-labelledby="ecosystem-title">
+      <h2 id="ecosystem-title" className="section-label">
+        One ecosystem. Multiple products.
+      </h2>
+      <ul className="ecosystem-grid">
+        {products.map((product, index) => (
+          <li key={product.name} className="ecosystem-card">
+            <button
+              type="button"
+              className="ecosystem-shot"
+              aria-haspopup="dialog"
+              aria-label={product.image.alt}
+              onClick={(event) => {
+                setTrigger(event.currentTarget);
+                setActive(index);
+              }}
+            >
+              <Image
+                src={product.image.src}
+                alt=""
+                fill
+                sizes="(min-width: 48rem) 36rem, 100vw"
+                className="case-gallery-photo is-top"
+              />
+            </button>
+            <h3>{product.name}</h3>
+            <p>{product.description}</p>
+            {product.href ? (
+              <a href={product.href} target="_blank" rel="noreferrer">
+                Visit {product.name}
+              </a>
+            ) : null}
+          </li>
+        ))}
+      </ul>
+      {active !== null && slides[active] ? (
+        <Lightbox
+          slides={slides}
+          index={active}
+          onClose={close}
+          onIndex={changeIndex}
+          returnFocus={trigger}
         />
       ) : null}
     </section>
@@ -92,8 +151,10 @@ function Lightbox({
   const ignoreClick = useRef(false);
   const indexRef = useRef(index);
   const totalRef = useRef(slides.length);
-  indexRef.current = index;
-  totalRef.current = slides.length;
+  useEffect(() => {
+    indexRef.current = index;
+    totalRef.current = slides.length;
+  }, [index, slides.length]);
   const image = slides[index];
   const total = slides.length;
   const multiple = total > 1;
